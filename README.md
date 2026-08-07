@@ -45,4 +45,3 @@ hosted on LaunchBox or Amazon.
 - Cache the fetched CSVs in `localStorage`/IndexedDB so repeat visits don't
   re-download ~29 files.
 
-Let me know if you'd like any of these added — happy to build them in.
