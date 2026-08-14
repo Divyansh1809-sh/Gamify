@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Gamify — Your Game Library</title>
+  <meta name="description" content="A dense, scroll-anywhere library of real Steam games — browse, filter, and listen.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- ***** Preloader ***** -->
+  <div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+      <span class="preloader-word">GAMIFY</span>
+      <span class="preloader-bar"><span class="preloader-fill"></span></span>
+    </div>
+  </div>
+
+  <!-- ***** Custom cursor (desktop only, see script.js) ***** -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true">
+    <span>VIEW</span>
+  </div>
+
+  <!-- ***** Fixed top bar ***** -->
+  <div class="topbar">
+    <span class="topbar-mark">GAMIFY<sup>&reg;</sup></span>
+    <span class="topbar-meta" id="topbarCount">&mdash; titles</span>
+    <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Toggle interface sound">
+      <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+      <span>SOUND</span>
+    </button>
+  </div>
+
+  <div class="page">
+
+    <header class="hero">
+      <p class="eyebrow">Local library &middot; zero setup &middot; sound on</p>
+      <h1 class="hero-title">
+        <span class="line">YOUR GAME</span>
+        <span class="line hero-title-accent">SHELF<span class="hero-dot">.</span></span>
+      </h1>
+      <p class="hero-subtitle">A couch-sized stack of real Steam titles &mdash; cover art, prices, and<br
+          class="br-desktop"> review-derived ratings. Scroll the grid, or ask for what you want.</p>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <section class="assistant" aria-label="Game finder assistant">
+      <div class="assistant-top">
+        <span class="assistant-label"><i class="fa-solid fa-terminal" aria-hidden="true"></i> ASK THE SHELF</span>
+        <span class="assistant-hint">try &quot;free indie&quot; or &quot;racing&quot;</span>
+      </div>
+      <form class="assistant-form" id="assistantForm">
+        <span class="assistant-caret">&gt;</span>
+        <input type="text" id="assistantInput" placeholder="genre, developer, price, platform…" autocomplete="off" aria-label="Ask for a genre">
+        <button type="submit" class="assistant-send" aria-label="Send">RUN</button>
+      </form>
+      <div class="assistant-log" id="assistantLog" aria-live="polite"></div>
+    </section>
+
+    <main class="library">
+      <div class="library-header">
+        <h2 class="library-heading">All games</h2>
+        <div class="library-stats">
+          <span id="statTotal">&mdash;</span> titles &middot;
+          <span id="statGenres">&mdash;</span> genres &middot;
+          <span id="statPlatforms">&mdash;</span> platforms
+        </div>
+      </div>
+      <div class="rule"></div>
+
+      <div class="gameList" id="gameList"></div>
+
+      <div class="load-more-wrap">
+        <button type="button" class="main-button hidden" id="loadMoreBtn">
+          <span id="loadMoreLabel">Load 20 more</span>
+          <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Gamify &mdash; built from a local Steam export. No network calls, no tracking.</span>
+      <span class="footer-dot">&middot;</span>
+      <span>Click the speaker to mute the shelf.</span>
+    </footer>
+
+  </div>
+
+  <script src="games-data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
